@@ -1,0 +1,71 @@
+===========================================
+INSTRUCCIONES RÁPIDAS - VETERINARIA
+===========================================
+
+PASO 1: INSTALAR XAMPP
+-----------------------
+1. Descarga e instala XAMPP desde: https://www.apachefriends.org/
+2. Instala en la ubicación por defecto (normalmente C:\xampp)
+
+PASO 2: INICIAR XAMPP
+---------------------
+1. Abre XAMPP Control Panel
+2. Haz clic en "Start" junto a "MySQL"
+3. Espera a que el estado cambie a verde (running)
+
+PASO 3: CREAR LA BASE DE DATOS
+-------------------------------
+OPCIÓN A - Usando phpMyAdmin (Recomendado):
+1. Abre tu navegador
+2. Ve a: http://localhost/phpmyadmin
+3. Haz clic en la pestaña "SQL" (arriba)
+4. Abre el archivo: database/veterinaria.sql
+5. Copia TODO el contenido del archivo
+6. Pégalo en el cuadro de texto de phpMyAdmin
+7. Haz clic en "Continuar" o presiona F5
+
+OPCIÓN B - Desde línea de comandos:
+1. Abre PowerShell o CMD
+2. Navega a la carpeta del proyecto
+3. Ejecuta:
+   mysql -u root -p < database/veterinaria.sql
+   (Si te pide contraseña, presiona Enter si no tienes una configurada)
+
+PASO 4: VERIFICAR CONFIGURACIÓN
+--------------------------------
+1. Abre el archivo: src/main/resources/database.properties
+2. Verifica que esté configurado así:
+   db.url=jdbc:mysql://localhost:3306/veterinaria?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+   db.user=root
+   db.password=
+   
+   Si tu MySQL tiene contraseña, cámbiala en db.password=
+
+PASO 5: COMPILAR Y EJECUTAR
+----------------------------
+1. Abre PowerShell o CMD en la carpeta del proyecto
+2. Ejecuta: mvn clean compile
+3. Si compila correctamente, ejecuta: mvn exec:java
+
+¡LISTO! El sistema debería iniciar y conectarse a la base de datos.
+
+===========================================
+SOLUCIÓN DE PROBLEMAS
+===========================================
+
+ERROR: "Error de conexión a la base de datos"
+- Verifica que MySQL esté ejecutándose en XAMPP
+- Verifica que la base de datos "veterinaria" exista en phpMyAdmin
+- Verifica las credenciales en database.properties
+
+ERROR: "mvn no se reconoce como comando"
+- Instala Maven: https://maven.apache.org/download.cgi
+- O usa un IDE como IntelliJ IDEA o Eclipse que incluya Maven
+
+ERROR: "Driver MySQL no encontrado"
+- Ejecuta: mvn clean install
+- Esto descargará las dependencias necesarias
+
+===========================================
+
+

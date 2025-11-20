@@ -1,0 +1,11 @@
+⚠️ PROYECTO VIEJO - NO USAR ⚠️
+
+Esta carpeta contiene el proyecto anterior que NO se debe usar.
+
+El proyecto activo está en las carpetas:
+- veterinaria-capa-modelo/
+- veterinaria-capa-dato/
+- veterinaria-capa-negocio/
+
+Este proyecto viejo se mantiene solo como referencia histórica.
+
